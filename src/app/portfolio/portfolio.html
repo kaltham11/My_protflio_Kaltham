@@ -1,0 +1,222 @@
+<canvas #gl class="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <nav class="bar glass">
+    <a class="logo" href="#home"><i>{{ i18n.isAr() ? 'ك' : 'K' }}</i><span><b>{{ t().brand }}</b><small>{{ t().brandRole }}</small></span></a>
+    <div class="links">
+      @for (id of sections; track id) {
+        <a [href]="'#' + id" [class.on]="id === 'home'">{{ navLabel(id) }}</a>
+      }
+    </div>
+    <div class="navr">
+      <button class="lang" type="button" (click)="i18n.toggle()" [title]="t().nav.switchTitle" [attr.aria-label]="t().nav.switchTitle">{{ t().nav.switch }}</button>
+      <a class="btn dark sm" href="#contact">{{ t().nav.talk }} ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO: the name grows as you scroll -->
+  <section id="home">
+    <div class="stick">
+      <div class="wrap hero">
+        <div class="hi hero-fx" data-f="1">{{ t().hero.hi }}</div>
+        <h1 class="name">{{ t().hero.name }}</h1>
+        <div class="role grad hero-fx" data-f="1.2">{{ t().hero.role }}</div>
+        <p class="hero-fx" data-f="1.4">{{ t().hero.text }}</p>
+        <div class="btns hero-fx" data-f="1.6">
+          <a class="btn dark" href="#work">{{ t().hero.work }} ↗</a>
+          <a class="btn light" [href]="links.cv" target="_blank">{{ t().hero.cv }} ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="s" id="about">
+    <div class="wrap"><div class="glass panel about rv">
+      <div>
+        <div class="eyebrow">{{ t().about.eyebrow }}</div>
+        <h2 class="title">{{ t().about.title }}</h2>
+        <div class="stats">
+          @for (s of t().about.stats; track $index) {
+            <div class="stat rv" data-a="pop" [attr.data-d]="$index * 50"><b [attr.data-count]="$index < 3 ? s[0] : null">{{ s[0] }}</b><span>{{ s[1] }}</span></div>
+          }
+        </div>
+      </div>
+      <div>
+        <p>{{ t().about.p1 }}</p>
+        <p style="margin-top: 14px">{{ t().about.p2 }}</p>
+        <a class="btn light" [href]="links.cv" target="_blank" style="margin-top: 22px">{{ t().about.cv }} ↗</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="s" id="services">
+    <div class="wrap"><div class="glass panel rv">
+      <div class="eyebrow">{{ t().services.eyebrow }}</div>
+      <h2 class="title">{{ t().services.title }}</h2>
+      <div class="grid4">
+        @for (s of t().services.items; track $index) {
+          <div class="svc rv" data-a="pop" [attr.data-d]="$index * 60"><div class="ico" [style.background]="s[1]">{{ s[0] }}</div><h3>{{ s[2] }}</h3><p>{{ s[3] }}</p></div>
+        }
+      </div>
+    </div></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="s" id="skills">
+    <div class="wrap"><div class="glass panel rv">
+      <div class="eyebrow">{{ t().skills.eyebrow }}</div>
+      <h2 class="title">{{ t().skills.title }}</h2>
+      <div class="tech">
+        @for (x of tech; track x[0]) {
+          <div class="tile rv" data-a="pop" [attr.data-d]="$index * 25"><i [style.background]="x[1]">{{ x[2] }}</i>{{ x[0] }}</div>
+        }
+      </div>
+    </div></div>
+  </section>
+
+  <!-- WORK -->
+  <section class="s" id="work">
+    <div class="wrap"><div class="glass panel rv">
+      <div class="head">
+        <div><div class="eyebrow">{{ t().work.eyebrow }}</div><h2 class="title">{{ t().work.title }}</h2></div>
+        <a class="btn light" [href]="links.github" target="_blank">{{ t().work.all }} ↗</a>
+      </div>
+      <!-- client GIS project (no public code) -->
+      <article class="gis-card rv" data-a="zoom">
+        <div class="gis-map">
+          <div class="layers"><b>{{ t().work.mock.layers }}</b>
+            @for (l of t().work.mock.layerNames; track $index) {
+              <label [class.off]="$index === 5"><i [style.background]="['#7b6cf6', '#2c2b3a', '#f0a04b', '#4aa3df', '#9ccf8f', '#b9b6c9'][$index]"></i>{{ l }}</label>
+            }
+            <div class="req">{{ t().work.mock.request }}</div>
+          </div>
+          <div class="gmap">
+            <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="300" height="200" fill="#eef3f7" />
+              <path d="M40,20 C90,10 140,30 170,25 C210,18 250,40 270,80 C285,120 260,160 220,180 C170,195 110,190 70,170 C35,150 20,110 25,70 C27,45 30,30 40,20 Z" fill="#f8f6ef" stroke="#d9d4c4" />
+              <path class="area" d="M60,70 h60 v35 h-60 Z M150,110 h55 v30 h-55 Z M95,135 h40 v25 h-40 Z" fill="#9ccf8f" opacity=".45" />
+              <path class="ln l1" d="M30,60 C90,80 150,60 270,100" fill="none" stroke="#f0a04b" stroke-width="2" />
+              <path class="ln l2" d="M50,150 C120,120 180,150 250,120" fill="none" stroke="#4aa3df" stroke-width="2" />
+              <path class="ln l3" d="M45,40 C100,70 120,120 200,140 C230,150 250,130 265,110" fill="none" stroke="#7b6cf6" stroke-width="2.5" />
+              <g class="towers" fill="#2c2b3a"><path d="M100,62 l5,12 h-10 Z" /><path d="M180,95 l5,12 h-10 Z" /><path d="M215,150 l5,12 h-10 Z" /><path d="M130,128 l5,12 h-10 Z" /></g>
+              <circle class="ping" cx="160" cy="80" r="16" fill="rgba(123,108,246,.15)" stroke="#7b6cf6" stroke-dasharray="3 3" />
+            </svg>
+            <div class="pop"><b>{{ t().work.mock.site }}</b><span>{{ t().work.mock.siteText }}</span></div>
+          </div>
+        </div>
+        <div class="gis-in">
+          <span class="badge">{{ t().work.gis.badge }}</span>
+          <h3>{{ t().work.gis.title }}</h3>
+          <div class="client">{{ t().work.gis.client }}</div>
+          <p>{{ t().work.gis.text }}</p>
+          <ul>@for (pt of t().work.gis.points; track $index) { <li>{{ pt }}</li> }</ul>
+          <div class="wtags">@for (tg of t().work.gis.tags; track $index) { <span>{{ tg }}</span> }</div>
+        </div>
+      </article>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" [class.on]="tab() === 'fe'" [attr.aria-selected]="tab() === 'fe'" (click)="setTab('fe')">{{ t().work.fe }} <span>{{ t().work.web.length }}</span></button>
+        <button type="button" role="tab" [class.on]="tab() === 'be'" [attr.aria-selected]="tab() === 'be'" (click)="setTab('be')">{{ t().work.be }} <span>{{ t().work.featured.length }}</span></button>
+      </div>
+      <p class="tabsub">{{ tab() === 'fe' ? t().work.feSub : t().work.beSub }}</p>
+      @if (tab() === 'fe') {
+      <!-- projects stack while scrolling: each one grows in, sticks, then shrinks back as the next slides over it -->
+      <div class="stk-list">
+        @for (w of t().work.web; track w.title) {
+          <article class="wcard stk">
+            <div class="shot">@if (w.image) { <img [src]="'projects/' + w.image + '.webp'" [alt]="w.title" loading="lazy" /> } @else { <span class="noshot">{{ w.title.split(' – ')[0] }}</span> }</div>
+            <div class="in">
+              <span class="num">{{ ($index + 1).toString().padStart(2, '0') }} / {{ t().work.web.length.toString().padStart(2, '0') }}</span>
+              <h3>{{ w.title }}</h3>
+              <p>{{ w.text }}</p>
+              <div class="wtags">@for (tg of w.tags; track $index) { <span>{{ tg }}</span> }</div>
+              <div class="wfoot">@if (w.repo) { <a [href]="w.repo" target="_blank">{{ t().work.code }}</a> } @else { <span></span> }@if (w.live) { <a class="btn dark sm" [href]="w.live" target="_blank">{{ t().work.live }} ↗</a> }</div>
+            </div>
+          </article>
+        }
+      </div>
+      } @else {
+      <div class="stk-list">
+        @for (f of t().work.featured; track f.kind) {
+          <article class="wcard big stk">
+            <div class="shot">
+              @switch (f.kind) {
+                @case ('console') {
+                  <div class="console"><i>$</i> java -jar medicore.jar<br />1. Patients &nbsp; 2. Doctors<br />3. Nurses &nbsp;&nbsp; 4. Departments<br />5. Appointments<br />6. Medical records<br /><i>›</i> _</div>
+                }
+              }
+            </div>
+            <div class="in">
+              <span class="badge">{{ f.badge }}</span>
+              <h3>{{ f.title }}</h3>
+              <p>{{ f.text }}</p>
+              <ul>@for (pt of f.points; track $index) { <li>{{ pt }}</li> }</ul>
+              <div class="wtags">@for (tg of f.tags; track $index) { <span>{{ tg }}</span> }</div>
+              @if (f.repo) { <div class="wfoot"><a [href]="f.repo" target="_blank">{{ t().work.code }} <span class="arrow">↗</span></a></div> }
+            </div>
+          </article>
+        }
+      </div>
+      }
+    </div></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="s" id="process">
+    <div class="wrap"><div class="glass panel rv">
+      <div class="eyebrow">{{ t().process.eyebrow }}</div>
+      <h2 class="title">{{ t().process.title }}</h2>
+      <div class="process">
+        @for (st of t().process.steps; track $index) {
+          <div class="step rv" data-a="up" [attr.data-d]="$index * 50"><small>0{{ $index + 1 }}</small><h4>{{ st[0] }}</h4><p>{{ st[1] }}</p></div>
+        }
+      </div>
+    </div></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="s" id="experience">
+    <div class="wrap"><div class="glass panel rv">
+      <div class="eyebrow">{{ t().experience.eyebrow }}</div>
+      <h2 class="title">{{ t().experience.title }}</h2>
+      <div class="tl">
+        @for (e of t().experience.items; track $index) {
+          <div class="exp rv" [attr.data-a]="$index % 2 ? 'right' : 'left'" [attr.data-d]="($index % 2) * 60">
+            <div class="when">{{ e[0] }}</div><h4>{{ e[1] }}</h4><em>{{ e[2] }}</em>
+            <ul>@for (b of e[3]; track $index) { <li>{{ b }}</li> }</ul>
+          </div>
+        }
+      </div>
+    </div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="s" id="contact">
+    <div class="wrap"><div class="glass panel contact rv">
+      <div>
+        <div class="eyebrow">{{ t().contact.eyebrow }}</div>
+        <h2 class="title">{{ t().contact.title }}</h2>
+        <a class="ci" [href]="'mailto:' + links.email"><i>✉</i><span><small>{{ t().contact.email }}</small><bdi>{{ links.email }}</bdi></span></a>
+        <a class="ci" [href]="links.phoneHref"><i>☏</i><span><small>{{ t().contact.phone }}</small><bdi dir="ltr">{{ links.phone }}</bdi></span></a>
+        <a class="ci" [href]="links.linkedin" target="_blank"><i>in</i><span><small>{{ t().contact.linkedin }}</small><bdi>kaltham-al-difai</bdi></span></a>
+        <div class="ci"><i>⌖</i><span><small>{{ t().contact.location }}</small>{{ t().contact.place }}</span></div>
+      </div>
+      <div class="cta-box">
+        <div class="cta-orb">✉</div>
+        <h3>{{ t().contact.boxTitle }}</h3>
+        <p>{{ t().contact.boxText }}</p>
+        <div class="cta-btns">
+          <a class="btn dark" [href]="'mailto:' + links.email">{{ t().contact.emailBtn }} ↗</a>
+          <a class="btn light" [href]="links.linkedin" target="_blank">LinkedIn ↗</a>
+          <a class="btn light" [href]="links.cv" target="_blank">{{ t().contact.cvBtn }} ↓</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer>{{ t().footer }}</footer>

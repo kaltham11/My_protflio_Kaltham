@@ -1,12 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Portfolio } from './portfolio/portfolio';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [Portfolio],
+  template: '<app-portfolio />',
 })
-export class App {
-  protected readonly title = signal('protflio');
-}
+export class App {}
